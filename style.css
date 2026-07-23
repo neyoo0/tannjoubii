@@ -1,0 +1,399 @@
+* { margin: 0; padding: 0; box-sizing: border-box; touch-action: none; }
+body {
+    background-color: #0a0a2a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+.eng { font-family: 'Press Start 2P', cursive; }
+.jp { font-family: 'DotGothic16', sans-serif; }
+
+/* 誕生日用英字フォント＆キラキラアニメ（画面4） */
+.birthday-font {
+    font-family: 'Pacifico', cursive;
+    font-size: 44px;             /* さらに大きく */
+    color: #ff77aa;
+    text-align: center;
+    line-height: 1.3;
+    text-shadow: 0 0 10px rgba(255, 119, 170, 0.8), 3px 3px 0 #000;
+    position: relative;
+    top: -140px;                 /* 少し上に寄せる */
+}
+
+/* 短いエンド画面の背景を Moomin.jpg に */
+.short-end-bg {
+    background-image: url('Moomin.jpg');
+    background-size: cover;       /* 画面いっぱいにカバー */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* キラキラアニメーション（fifty-two happy birthday! 用） */
+.birthday-sparkle {
+    animation: birthdaySparkle 1.8s infinite alternate;
+}
+
+@keyframes birthdaySparkle {
+    0% {
+        opacity: 0.85;
+        text-shadow:
+            0 0 10px rgba(255, 119, 170, 0.8),
+            0 0 20px rgba(255, 255, 255, 0.6),
+            2px 2px 0 #000;
+        transform: scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        text-shadow:
+            0 0 20px rgba(255, 255, 255, 0.9),
+            0 0 35px rgba(255, 119, 170, 1),
+            0 0 55px rgba(255, 255, 255, 0.95),
+            3px 3px 0 #000;
+        transform: scale(1.05);
+    }
+}
+
+#app-container {
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    max-height: 850px;
+    background-color: #1a1a3a;
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid #4a4a8a;
+    border-right: 4px solid #4a4a8a;
+    color: white;
+}
+
+.screen {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+}
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* レター＆ボタン */
+.envelope-wrapper {
+    position: relative;
+    width: 240px;
+    height: 160px;
+    margin-bottom: 40px;
+    cursor: pointer;
+}
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%; height: 100%;
+    background: #ff77aa;
+    border: 4px solid #fff;
+    border-radius: 8px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset -4px -4px 0px rgba(0,0,0,0.2);
+}
+.seal { font-size: 40px; color: #fff; }
+.letter-paper {
+    position: absolute;
+    bottom: 10px; left: 10px;
+    width: 220px; height: 140px;
+    background: #fff;
+    border: 4px solid #ccc;
+    border-radius: 4px;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+}
+.star-icon { color: #ffcc00; font-size: 30px; }
+.instruction { font-size: 18px; margin-top: 20px; color: #ffcc00; }
+.blink { animation: blink 1.5s infinite; }
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.pixel-text {
+    text-align: center;
+    line-height: 1.5;
+    color: #ffb3ba;
+    text-shadow: 2px 2px 0 #000;
+    margin-bottom: 20px;
+}
+.message-box {
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border: 2px dashed #ff77aa;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: center;
+    width: 85%;
+}
+.pixel-btn {
+    font-family: 'DotGothic16', sans-serif;
+    font-size: 20px;
+    background: #ff77aa;
+    color: white;
+    border: 4px solid #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 30;
+}
+.pixel-btn:active { transform: translateY(2px); }
+
+/* プレゼント箱 */
+.present-wrapper {
+    position: relative;
+    width: 250px; height: 250px;
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+model-viewer#cake-3d {
+    width: 300px; height: 300px;
+    position: absolute;
+    bottom: 0;
+    transform: scale(0);
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+    pointer-events: none;
+    outline: none;
+}
+.present-box {
+    position: absolute;
+    bottom: 20px;
+    width: 140px; height: 120px;
+    z-index: 20;
+    cursor: pointer;
+    animation: floating 3s ease-in-out infinite;
+}
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.box-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%; height: 90px;
+    background: #ff77aa;
+    border: 4px solid #fff;
+    border-radius: 4px;
+    transition: opacity 0.5s ease;
+}
+.box-lid {
+    position: absolute;
+    top: 0; left: -5%;
+    width: 110%; height: 35px;
+    background: #ff77aa;
+    border: 4px solid #fff;
+    border-radius: 4px;
+    z-index: 21;
+    transition: transform 0.6s ease, opacity 0.6s;
+}
+.ribbon-vertical {
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 20px;
+    transform: translateX(-50%);
+    background: #ffffba;
+    border: 2px solid #fff;
+}
+.ribbon-horizontal {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 20px;
+    transform: translateY(-50%);
+    background: #ffffba;
+    border-top: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+}
+.ribbon-knot {
+    position: absolute;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    width: 40px; height: 25px;
+    background: #ffffba;
+    border: 2px solid #fff;
+    border-radius: 50px 50px 0 0;
+    z-index: 22;
+    transition: opacity 0.3s, transform 0.4s ease-out;
+}
+.present-wrapper.open .ribbon-knot {
+    opacity: 0;
+    transform: translate(-50%, -40px) scale(1.5);
+}
+.present-wrapper.open .box-lid {
+    transform: translateY(-80px) rotate(15deg);
+    opacity: 0;
+}
+.present-wrapper.open .box-body {
+    opacity: 0;
+    pointer-events: none;
+}
+.present-wrapper.open model-viewer#cake-3d {
+    transform: scale(1);
+    pointer-events: auto;
+}
+.hidden-btn {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    margin-top: 10px;
+}
+.hidden-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* テトリス画面 & フラッシュ */
+#screen-tetris { background: #000; }
+canvas { display: block; width: 100%; height: 100%; }
+#flash-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    z-index: 50;
+}
+#flash-overlay.flash { opacity: 1; }
+
+/* スワイプ＆長文メッセージ画面 */
+#screen-long-msg { background: #1a1a3a; }
+.swipe-hint {
+    position: absolute;
+    bottom: 40px;
+    font-size: 20px;
+    color: #baffc9;
+    z-index: 40;
+    transition: opacity 0.5s;
+}
+.long-msg-container {
+    position: absolute;
+    top: 100%; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.3);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s;
+    z-index: 30;
+    pointer-events: none;
+}
+.long-msg-container.slided {
+    transform: translateY(-100%);
+    pointer-events: auto;
+}
+.long-msg-container.slided-out {
+    transform: translateY(-200%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.long-text {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+    background: rgba(0,0,0,0.7);
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #ff77aa;
+    width: 90%;
+    color: #fff;
+    line-height: 2.0;
+    font-size: 15px;
+    position: relative;
+    z-index: 35;
+}
+.long-msg-container.slided .long-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+.long-text h2 {
+    font-size: 16px;
+    color: #ffb3ba;
+    margin-bottom: 20px;
+    text-align: center;
+    line-height: 1.6;
+}
+.long-text p { margin-bottom: 15px; }
+.final-msg {
+    font-size: 20px;
+    text-align: center;
+    line-height: 2;
+}
+
+/* 無限湧き風船の設定 */
+#balloon-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+.continuous-balloon {
+    position: absolute;
+    bottom: -200px;
+    width: 120px; height: 160px;
+    outline: none;
+}
+
+/* 最終キラキラ画面 */
+#final-sparkle-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: 50;
+}
+#final-sparkle-container.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.sparkle-text {
+    font-size: 32px;
+    color: #ffb3ba;
+    margin-bottom: 40px;
+    animation: sparkle 1.5s infinite alternate;
+}
+@keyframes sparkle {
+    0% {
+        opacity: 0.8;
+        text-shadow: 2px 2px 0 #000, 0 0 10px #ff77aa;
+        transform: scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        text-shadow: 2px 2px 0 #000, 0 0 20px #fff, 0 0 40px #ff77aa;
+        transform: scale(1.05);
+    }
+}

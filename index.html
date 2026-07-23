@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday LILIA!</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 誕生日っぽい英字フォント追加（手書き風） -->
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=Pacifico&display=swap" rel="stylesheet">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+    <!-- 音声ファイルの読み込み (非表示) -->
+    <audio id="bgm" src="誕生日.mp3" loop></audio>
+    <audio id="se-btn" src="ボタン.mp3"></audio>
+    <audio id="se-swipe" src="スワイプ.mp3"></audio>
+
+    <div id="app-container">
+        <!-- 画面1: ピクセルレター -->
+        <div id="screen-letter" class="screen active">
+            <div class="envelope-wrapper">
+                <div class="letter-paper"><div class="star-icon">★</div></div>
+                <div class="envelope-front"><div class="seal">★</div></div>
+            </div>
+            <p class="instruction blink">長押しして上にスワイプ！</p>
+        </div>
+
+        <!-- 画面2: お祝いメッセージ -->
+        <div id="screen-message" class="screen">
+            <h1 class="pixel-text eng glow">HAPPY BIRTHDAY<br>Moomin</h1>
+            <div class="message-box jp">
+                <p>誕生日おめでとう！</p>
+            </div>
+            <p class="jp small-text">プレゼントを開けてね！</p>
+            <button id="btn-to-present" class="pixel-btn">次へ ▶</button>
+        </div>
+
+        <!-- 画面3: 3Dプレゼントボックス -->
+        <div id="screen-present" class="screen">
+            <h2 class="pixel-text eng glow" id="present-title">TAP THE GIFT!</h2>
+            <div class="present-wrapper" id="present-wrapper">
+                <model-viewer id="cake-3d"
+                              src="cake.glb"
+                              auto-rotate
+                              camera-controls
+                              disable-zoom
+                              disable-pan
+                              shadow-intensity="1"></model-viewer>
+                <div class="present-box" id="present-box">
+                    <div class="ribbon-knot"></div>
+                    <div class="box-lid"><div class="ribbon-vertical"></div></div>
+                    <div class="box-body">
+                        <div class="ribbon-vertical"></div>
+                        <div class="ribbon-horizontal"></div>
+                    </div>
+                </div>
+            </div>
+            <button id="btn-finish" class="pixel-btn hidden-btn">お祝いへ！ ▶</button>
+        </div>
+
+        <!-- 画面4: 短いエンディング（キラキラ・大きく・上側） -->
+        <div id="screen-short-end" class="screen short-end-bg">
+            <p class="final-msg birthday-font birthday-sparkle">
+                fifty-two<br>Happy Birthday!
+            </p>
+        </div>
+
+        <!-- 画面5: AIケーキ・テトリス -->
+        <div id="screen-tetris" class="screen">
+            <canvas id="tetris-canvas"></canvas>
+            <div id="flash-overlay"></div>
+        </div>
+
+        <!-- 画面6: スワイプ＆長文＆キラキラエンド -->
+        <div id="screen-long-msg" class="screen">
+            <div class="swipe-hint blink" id="swipe-hint">
+                <p class="jp">▲ 上にスワイプしてね ▲</p>
+            </div>
+            
+            <div id="balloon-container"></div>
+            
+            <!-- スワイプ1回目の長文 -->
+            <div class="long-msg-container" id="long-msg-container">
+                <div class="long-text jp">
+                    <h2>Happy Birthday!🎉</h2>
+                    <p>一年はあっという間だね。</p>
+                    <p>またこの日が来ちゃったけど産まれてきたことに感謝とこれからの自分を大切に健康に生きていこう！</p>
+                    <p>今度こそ一緒に会おうね！<br>会う日まで楽しみにしてるね！</p>
+                    <p>素敵な誕生日になりますように...</p>
+                </div>
+            </div>
+
+            <!-- スワイプ2回目のキラキラ文字＆戻るボタン -->
+            <div id="final-sparkle-container">
+                <h1 class="pixel-text eng sparkle-text">HAPPY BIRTHDAY</h1>
+                <button id="btn-restart" class="pixel-btn">最初に戻る ↺</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
